@@ -4,6 +4,7 @@
 
 import '../style/style.css';
 import '../style/overrides.css';
+import './utils.js'
 
 console.log('[VITE] Status : 200 OK');
 
