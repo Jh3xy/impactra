@@ -1,0 +1,41 @@
+
+
+/* Loaded after style.css. Delete this file and its import to undo the styling changes. */
+
+/* nav dropdown */
+.nav{display:block;border-radius:30px}
+.nav .bar{display:flex;align-items:center;justify-content:space-between}
+.drop{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s ease,visibility .35s}
+.drop>div{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.open .drop{grid-template-rows:1fr;visibility:visible}
+.drop a:first-child{margin-top:8px}
+.drop a:last-child{margin-bottom:4px}
+@media(min-width:760px){.drop>div{flex-direction:row;justify-content:flex-end}.drop .sm{display:none}.drop a{margin-block:6px 2px}}
+
+/* heading spacing and size */
+h1{margin-top:0;font-size:clamp(40px,9.4vw,84px)}
+
+/* hero image: offset outline on a soft arch */
+.hero{padding-top:124px;padding-bottom:calc(var(--pw)*.47 + 12px)}
+.fx-multi .photo{mix-blend-mode:normal}
+.fx-mask .photo{-webkit-mask-image:none;mask-image:none}
+.photo{left:50%;filter:drop-shadow(-7px -4px 0 var(--am)) saturate(.92) contrast(1.04)}
+.arch{position:absolute;z-index:1;left:50%;bottom:0;translate:-50% 0;width:calc(var(--pw)*.7);height:calc(var(--pw)*.38);border-radius:999px 999px 0 0;background:hsl(212 70% 89%)}
+.hero::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:44px;background:linear-gradient(transparent,var(--bg))}
+@media(min-width:900px){
+  :root{--pw:clamp(480px,42vw,700px)}
+  h1{font-size:clamp(56px,min(6.2vw,9.4svh),108px)}
+  .photo{left:50%}
+}
+@media(max-width:899px){.photo{left:50%}}
+@keyframes bgin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.drop{transition:none}}
+
+/* scroll cue */
+.cue{transition:opacity .4s,visibility .4s}
+.cue.gone{opacity:0!important;visibility:hidden}
+
+/* .hero>div was also matching the glow, pushing it into the layout and leaving a big gap */
+.hero>.glow{position:absolute;z-index:1;width:min(140vw,1300px)}
+
+
