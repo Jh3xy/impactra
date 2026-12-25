@@ -39,3 +39,44 @@ h1{margin-top:0;font-size:clamp(40px,9.4vw,84px)}
 .hero>.glow{position:absolute;z-index:1;width:min(140vw,1300px)}
 
 
+/* hero scribbles sit exactly over the photo */
+.doodle{position:absolute;z-index:2;left:50%;bottom:0;translate:-50% 0;width:var(--pw);aspect-ratio:834/390;pointer-events:none;overflow:visible;fill:none;stroke:var(--n);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.doodle path{stroke-dasharray:1 2;animation:draw .7s 2.8s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+.photo{filter:saturate(.95) contrast(1.02)}
+
+/* features */
+.feat{display:grid;grid-template-areas:"head" "cards" "ctrl" "info";gap:22px;padding:72px 20px 80px;max-width:1120px;margin:0 auto;text-align:center}
+.feat h2{grid-area:head;font:700 clamp(30px,6vw,52px)/1.1 var(--hf);letter-spacing:-.025em;text-wrap:balance}
+.cluster{grid-area:cards;position:relative;width:min(100%,460px);aspect-ratio:1/1.12;justify-self:center}
+.pola{position:absolute;width:48%;padding:8px 8px 10px;border:0;border-radius:6px;background:#fff;color:var(--ink);font:700 14px var(--bf);box-shadow:0 14px 28px -16px hsl(212 87% 17% / .55);cursor:pointer;rotate:var(--r);transition:rotate .4s,scale .4s cubic-bezier(.3,1.4,.5,1),translate .4s}
+.pola:nth-child(1){left:1%;top:2%;--r:-7deg}
+.pola:nth-child(2){right:2%;top:0;--r:5deg}
+.pola:nth-child(3){left:26%;top:25%;--r:-2deg}
+.pola:nth-child(4){left:0;bottom:1%;--r:5deg}
+.pola:nth-child(5){right:0;bottom:3%;--r:-5deg}
+.pola.on{rotate:0deg;scale:1.1;translate:0 -6px}
+.pola .pic{display:block;aspect-ratio:1/1;border-radius:3px;background:hsl(212 50% 90%) center/cover;margin-bottom:8px}
+.pola:nth-child(even) .pic{background-color:hsl(42 100% 84%)}
+.ctrl{grid-area:ctrl;display:flex;align-items:center;justify-content:center;gap:14px}
+.arrow{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--cr);display:grid;place-items:center;cursor:pointer}
+.arrow .ms{font-size:22px}
+.dots{display:flex}
+.dots button{width:24px;height:32px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.dots button::after{content:"";width:8px;height:8px;border-radius:99px;background:hsl(212 40% 50% / .3);transition:width .3s,background .3s}
+.dots button[aria-current=true]::after{width:20px;background:var(--ink)}
+.info{grid-area:info;min-height:140px}
+.info h3{font:700 24px/1.25 var(--hf);margin-bottom:8px}
+.info p{color:var(--mut);max-width:42ch;margin:0 auto}
+.info.in{animation:up .45s ease both}
+.feat button:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+@media(min-width:900px){
+  .feat{grid-template-areas:"cards head" "cards info" "ctrl .";grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:72px;text-align:left;padding-block:110px}
+  .feat h2{align-self:end;margin-top:60px}
+  .info p{margin:0}
+}
+@media(prefers-reduced-motion:reduce){.doodle path,.info.in{animation:none}.pola,.dots button::after{transition:none}}
+
+
+
+
