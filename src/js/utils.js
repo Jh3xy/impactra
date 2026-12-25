@@ -1,0 +1,114 @@
+import '../style/overrides.css';
+
+document.querySelector('.strip')?.remove();
+
+/* ---------- Hero: torn paper edge + offset colours (works on any transparent cutout) ---------- */
+const photo = document.querySelector('.photo');
+
+async function paperEdge() {
+  await photo.decode();
+  const w = photo.naturalWidth, h = photo.naturalHeight;
+  const s = w / 800;                       // scale effect sizes with the image
+  const pad = Math.round(18 * s), W = w + pad * 2, H = h + pad;
+  const make = () => Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const tint = (src, color) => {
+    const c = make(), x = c.getContext('2d');
+    x.drawImage(src, 0, 0);
+    x.globalCompositeOperation = 'source-in';
+    x.fillStyle = color; x.fillRect(0, 0, W, H);
+    return c;
+  };
+
+  // 1. grow the silhouette
+  const grown = make(), g = grown.getContext('2d');
+  for (let a = 0; a < 32; a++) {
+    const t = a / 32 * Math.PI * 2;
+    g.drawImage(photo, pad + Math.cos(t) * 7 * s, pad + Math.sin(t) * 7 * s);
+  }
+  // 2. roughen its edge with seeded noise so it looks torn
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cell = 5 * s, cols = Math.ceil(W / cell) + 2;
+  const noise = Array.from({ length: cols * (Math.ceil(H / cell) + 2) }, () => rnd() - .5);
+  const at = (x, y) => {
+    const fx = x / cell, fy = y / cell, i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
+    const n = (a, b) => noise[b * cols + a];
+    return (n(i, j) * (1 - u) + n(i + 1, j) * u) * (1 - v) + (n(i, j + 1) * (1 - u) + n(i + 1, j + 1) * u) * v;
+  };
+  const src = g.getImageData(0, 0, W, H), out = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const n = at(x, y) * 8 * s + (rnd() - .5) * 2 * s;
+    const sx = Math.max(0, Math.min(W - 1, Math.round(x + n)));
+    const sy = Math.max(0, Math.min(H - 1, Math.round(y + n)));
+    out.data[(y * W + x) * 4 + 3] = src.data[(sy * W + sx) * 4 + 3] > 110 ? 255 : 0;
+  }
+  g.putImageData(out, 0, 0);
+
+  // 3. stack: green sliver, amber offset, paper, photo
+  const c = make(), x = c.getContext('2d');
+  x.drawImage(tint(grown, '#12A53A'), 5 * s, 1 * s);
+  x.drawImage(tint(grown, '#FFAE12'), -10 * s, -4 * s);
+  x.drawImage(tint(grown, '#FFFDF6'), 0, 0);
+  x.drawImage(photo, pad, pad);
+  photo.width = W; photo.height = H;
+  photo.src = c.toDataURL();
+}
+paperEdge().catch(e => console.warn('paper edge skipped', e));
+
+/* ---------- Hero: scribbles. Positions are for THIS photo; move them if it changes ---------- */
+photo.insertAdjacentHTML('afterend', `
+  <svg class="doodle" viewBox="0 0 834 390" aria-hidden="true">
+    <path pathLength="1" d="M118 92 L88 76"/>
+    <path pathLength="1" d="M124 64 L104 38"/>
+    <path pathLength="1" d="M146 48 L142 22"/>
+    <path pathLength="1" d="M530 92 C548 62 578 54 570 76 C562 96 544 66 586 44"/>
+    <path pathLength="1" d="M572 42 L588 43 L582 58"/>
+  </svg>`);
+
+/* ---------- Features section ---------- */
+// Fill these in. img: a path like '/src/assets/rent.jpg' (leave '' for the placeholder)
+const features = [1, 2, 3, 4, 5].map(n => ({
+  img: '',
+  caption: `Card ${n}`,
+  title: `Feature title ${n}`,
+  text: `Placeholder text for feature ${n}. Replace this with two or three short sentences.`
+}));
+
+document.querySelector('.hero').insertAdjacentHTML('afterend', `
+<section class="feat">
+  <h2>Section heading goes here</h2>
+  <div class="cluster">${features.map((f, i) => `
+    <button class="pola" data-i="${i}" aria-label="${f.title}">
+      <span class="pic"${f.img ? ` style="background-image:url('${f.img}')"` : ''}></span>
+      <span class="cap">${f.caption}</span>
+    </button>`).join('')}
+  </div>
+  <div class="ctrl">
+    <button class="arrow" data-step="-1" aria-label="Previous"><span class="ms">arrow_back</span></button>
+    <div class="dots">${features.map((f, i) => `<button data-i="${i}" aria-label="Show ${f.title}"></button>`).join('')}</div>
+    <button class="arrow" data-step="1" aria-label="Next"><span class="ms">arrow_forward</span></button>
+  </div>
+  <div class="info" aria-live="polite"><h3></h3><p></p></div>
+</section>`);
+
+const feat = document.querySelector('.feat');
+const cards = [...feat.querySelectorAll('.pola')];
+const dots = [...feat.querySelectorAll('.dots button')];
+const info = feat.querySelector('.info');
+let order = features.map((_, i) => i), current = 0;
+
+function show(i) {
+  current = (i + features.length) % features.length;
+  order = [current, ...order.filter(k => k !== current)];
+  order.forEach((k, p) => cards[k].style.zIndex = features.length - p);
+  cards.forEach((c, k) => { c.classList.toggle('on', k === current); c.setAttribute('aria-pressed', k === current); });
+  dots.forEach((d, k) => d.setAttribute('aria-current', k === current));
+  info.querySelector('h3').textContent = features[current].title;
+  info.querySelector('p').textContent = features[current].text;
+  info.classList.remove('in'); void info.offsetWidth; info.classList.add('in');
+}
+feat.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) show(b.dataset.step ? current + Number(b.dataset.step) : Number(b.dataset.i));
+});
+show(0);
