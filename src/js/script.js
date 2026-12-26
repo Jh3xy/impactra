@@ -1,7 +1,3 @@
-
-
-
-
 import '../style/style.css';
 import '../style/overrides.css';
 import './utils.js'
@@ -20,7 +16,10 @@ nav.insertAdjacentHTML('beforeend', `
   <div class="drop" id="drop"><div>
     <a class="l sm" href="#">Programs</a><a class="l sm" href="#">Dashboard</a>
     <a class="l" href="#">Plans</a><a class="l" href="#">Why Impactra</a><a class="l" href="#">Our mission</a>
+    <div class="auth"><a class="l" href="#">Sign up</a><a class="l" href="#">Log in</a></div>
   </div></div>`);
+
+nav.querySelector('.d').insertAdjacentHTML('afterend', '<span class="brand">Impactra</span>');
 
 const setMenu = open => {
   nav.classList.toggle('open', open);
@@ -43,4 +42,3 @@ onScroll();
 
 /* Arch behind the hero photo */
 document.querySelector('.photo').insertAdjacentHTML('beforebegin', '<span class="arch" aria-hidden="true"></span>');
-
