@@ -85,7 +85,7 @@ const features = [1, 2, 3, 4, 5].map(n => ({
 
 document.querySelector('.hero').insertAdjacentHTML('afterend', `
 <section class="feat">
-  <h2>Section heading goes here</h2>
+  <h2>Our programs</h2>
   <div class="cluster">${features.map((f, i) => `
     <button class="pola" data-i="${i}" aria-label="${f.title}">
       <span class="pic"${f.img ? ` style="background-image:url('${f.img}')"` : ''}></span>
@@ -98,6 +98,13 @@ document.querySelector('.hero').insertAdjacentHTML('afterend', `
     <button class="arrow" data-step="1" aria-label="Next"><span class="ms">arrow_forward</span></button>
   </div>
   <div class="info" aria-live="polite"><h3></h3><p></p></div>
+</section>`);
+
+/* ---------- Our Mission: sits between the hero and the features ---------- */
+document.querySelector('.hero').insertAdjacentHTML('afterend', `
+<section class="mission" id="mission">
+  <h2>Our mission</h2>
+  <p class="big">One big sentence about the change you want to <em>make</em> goes here.</p>
 </section>`);
 
 const feat = document.querySelector('.feat');

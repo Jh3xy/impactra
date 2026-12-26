@@ -15,7 +15,7 @@ nav.append(bar);
 nav.insertAdjacentHTML('beforeend', `
   <div class="drop" id="drop"><div>
     <a class="l sm" href="#">Programs</a><a class="l sm" href="#">Dashboard</a>
-    <a class="l" href="#">Plans</a><a class="l" href="#">Why Impactra</a><a class="l" href="#">Our mission</a>
+    <a class="l" href="#">Plans</a><a class="l" href="#">Why Impactra</a><a class="l" href="#mission">Our mission</a>
     <div class="auth"><a class="l" href="#">Sign up</a><a class="l" href="#">Log in</a></div>
   </div></div>`);
 
