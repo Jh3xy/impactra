@@ -104,7 +104,16 @@ document.querySelector('.hero').insertAdjacentHTML('afterend', `
 document.querySelector('.hero').insertAdjacentHTML('afterend', `
 <section class="mission" id="mission">
   <h2>Our mission</h2>
-  <p class="big">One big sentence about the change you want to <em>make</em> goes here.</p>
+  <p class="big">IMPACTRA is a humanitarian and social impact organization focused on transforming lives and building stronger communities. Through initiatives in community development, healthcare, youth and women empowerment, talent discovery, skills acquisition and humanitarian support for people to grow, thrive and reach their full potential.</p>
+  <svg class="tgt" viewBox="0 0 200 180" aria-hidden="true">
+    <path pathLength="1" d="M112 30 C152 30 180 60 179 98 C178 138 147 167 108 166 C68 165 40 136 41 97 C42 60 72 31 116 32"/>
+    <path pathLength="1" d="M111 54 C136 53 156 73 155 98 C154 124 134 143 109 142 C84 141 65 122 66 97 C67 73 86 55 115 55"/>
+    <path pathLength="1" d="M110 78 C122 77 132 87 131 99 C130 111 121 119 109 118 C97 117 89 108 90 97 C91 86 100 78 113 79"/>
+    <path pathLength="1" d="M24 18 L108 97"/>
+    <path pathLength="1" d="M24 18 L23 39 M24 18 L45 17 M38 31 L37 50 M38 31 L57 30"/>
+    <path pathLength="1" d="M8 112 L106 99"/>
+    <path pathLength="1" d="M8 112 L21 97 M8 112 L25 123 M25 110 L38 95 M25 110 L42 121"/>
+  </svg>
 </section>`);
 
 const feat = document.querySelector('.feat');
@@ -128,3 +137,32 @@ feat.addEventListener('click', e => {
   if (b) show(b.dataset.step ? current + Number(b.dataset.step) : Number(b.dataset.i));
 });
 show(0);
+
+/* ---------- Reveal on scroll: same rise as the hero headline ---------- */
+// Split headings into words so they can rise one after another
+let delay = 0;
+document.querySelectorAll('.mission h2, .mission .big, .feat h2').forEach(el => {
+  delay = 0;
+  [...el.childNodes].forEach(node => {
+    const parts = node.nodeType === 3
+      ? node.textContent.split(/(\s+)/).filter(Boolean).map(t =>
+          t.trim() ? Object.assign(document.createElement('span'), { textContent: t }) : document.createTextNode(t))
+      : [node];
+    parts.forEach(p => {
+      if (p.nodeType !== 1) return;
+      p.classList.add('rv', 'wr');
+      p.style.setProperty('--i', delay++);
+    });
+    node.replaceWith(...parts);
+  });
+});
+// Everything else in the programs section rises as one block
+document.querySelectorAll('.cluster, .ctrl, .info h3, .info p').forEach(el => el.classList.add('rv'));
+
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.querySelectorAll('.wr').forEach(w => w.classList.add('seen'));
+  e.target.classList.add('seen');
+  seen.unobserve(e.target);
+}), { threshold: .2 });
+document.querySelectorAll('.mission h2, .mission .big, .tgt, .feat h2, .cluster, .ctrl, .info h3, .info p').forEach(el => seen.observe(el));
