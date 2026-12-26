@@ -16,4 +16,5 @@
 .chip:has(img){height:.8em;width:1.75em}
 
 .chip:has(img){background:hsl(212 70% 89%);isolation:isolate}
-.chip img{filter:grayscale(1) contrast(.9) brightness(1.12);mix-blend-mode:multiply;opacity:.88 transform: translateY(13px)}
+/* object-position picks which slice of the tall photo shows: lower % = higher up */
+.chip img{object-position:50% 16%;filter:grayscale(1) contrast(.9) brightness(1.12);mix-blend-mode:multiply;opacity:.88}

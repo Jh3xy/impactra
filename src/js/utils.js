@@ -119,6 +119,20 @@ document.querySelector('.hero').insertAdjacentHTML('afterend', `
   </svg>
 </section>`);
 
+/* ---------- Sponsors marquee: sits between the mission and the features ---------- */
+// Fill these in. img: a path like '/sponsors/name.png' (files go in public/sponsors/). Leave '' for the placeholder mark
+const sponsors = Array.from({ length: 10 }, (_, i) => ({ name: `Sponsor ${i + 1}`, img: '' }));
+const marks = [
+  '<circle cx="12" cy="12" r="9"/>',
+  '<path d="M12 3l10 18H2z"/>',
+  '<rect x="4" y="4" width="16" height="16" rx="4"/>',
+  '<path d="M12 2l10 10-10 10L2 12z"/>'
+];
+const sponsorList = hidden => `<ul${hidden ? ' aria-hidden="true"' : ''}>${sponsors.map((s, i) => `
+  <li>${s.img ? `<img src="${s.img}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true">${marks[i % marks.length]}</svg>`}${s.name}</li>`).join('')}</ul>`;
+document.querySelector('.mission').insertAdjacentHTML('afterend',
+  `<section class="mq" aria-label="Our sponsors">${sponsorList(false)}${sponsorList(true)}</section>`);
+
 const feat = document.querySelector('.feat');
 const cards = [...feat.querySelectorAll('.pola')];
 const dots = [...feat.querySelectorAll('.dots button')];

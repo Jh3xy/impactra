@@ -119,3 +119,18 @@ h1{margin-top:0;font-size:clamp(40px,9.4vw,84px)}
 .wr{display:inline-block}
 .rv.seen{animation:up .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*65ms)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1}.rv.seen{animation:none}}
+
+/* mobile nav: the hidden brand name must not take up width while the menu is closed */
+@media(max-width:759px){.nav:not(.open) .brand{width:0;margin:0;overflow:hidden}}
+/* narrow phones: Log in is already inside the menu */
+@media(max-width:400px){.nav .r>a.l{display:none}}
+
+/* sponsors marquee: two identical lists, each slides by its own width */
+.mq{display:flex;overflow:hidden;padding:26px 0;border-bottom:1px solid var(--ln)}
+.mq ul{display:flex;flex:none;min-width:100%;justify-content:space-around;gap:44px;padding:0 22px;margin:0;list-style:none;animation:mq 36s linear infinite}
+.mq li{display:flex;align-items:center;gap:10px;font:800 17px var(--hf);color:var(--mut);white-space:nowrap}
+.mq img,.mq svg{width:34px;height:34px;object-fit:contain;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply;opacity:.65}
+.mq svg{fill:var(--ink)}
+.mq:hover ul{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq ul{animation:none}.mq ul+ul{display:none}}
