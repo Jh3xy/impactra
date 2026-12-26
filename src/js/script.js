@@ -1,6 +1,7 @@
 import '../style/style.css';
 import '../style/overrides.css';
 import './utils.js'
+import './videos.js'
 
 console.log('[VITE] Status : 200 OK');
 
