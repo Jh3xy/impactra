@@ -14,3 +14,6 @@
 
 /* headline pill, a little larger when it holds the photo */
 .chip:has(img){height:.8em;width:1.75em}
+
+.chip:has(img){background:hsl(212 70% 89%);isolation:isolate}
+.chip img{filter:grayscale(1) contrast(.9) brightness(1.12);mix-blend-mode:multiply;opacity:.88 transform: translateY(3px)}
