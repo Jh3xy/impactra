@@ -28,7 +28,7 @@ async function paperEdge() {
   // 2. roughen its edge with seeded noise so it looks torn
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const cell = 5 * s, cols = Math.ceil(W / cell) + 2;
+  const cell = 7 * s, cols = Math.ceil(W / cell) + 2;
   const noise = Array.from({ length: cols * (Math.ceil(H / cell) + 2) }, () => rnd() - .5);
   const at = (x, y) => {
     const fx = x / cell, fy = y / cell, i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
@@ -37,7 +37,7 @@ async function paperEdge() {
   };
   const src = g.getImageData(0, 0, W, H), out = g.createImageData(W, H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const n = at(x, y) * 8 * s + (rnd() - .5) * 2 * s;
+    const n = at(x, y) * 5.5 * s + (rnd() - .5) * s;
     const sx = Math.max(0, Math.min(W - 1, Math.round(x + n)));
     const sy = Math.max(0, Math.min(H - 1, Math.round(y + n)));
     out.data[(y * W + x) * 4 + 3] = src.data[(sy * W + sx) * 4 + 3] > 110 ? 255 : 0;
@@ -63,6 +63,15 @@ photo.insertAdjacentHTML('afterend', `
     <path pathLength="1" d="M146 48 L142 22"/>
     <path pathLength="1" d="M530 92 C548 62 578 54 570 76 C562 96 544 66 586 44"/>
     <path pathLength="1" d="M572 42 L588 43 L582 58"/>
+    <path pathLength="1" d="M322 56 C322 48 308 43 309 28 C310 14 320 7 332 8 C345 9 354 18 353 30 C352 44 339 48 340 56"/>
+    <path pathLength="1" d="M322 63 L340 62"/>
+    <path pathLength="1" d="M325 70 L337 69"/>
+    <path pathLength="1" d="M325 55 L324 38 L331 44 L338 37 L337 55"/>
+    <path pathLength="1" d="M298 14 L287 7"/>
+    <path pathLength="1" d="M331 -6 L331 -18"/>
+    <path pathLength="1" d="M365 16 L376 9"/>
+    <path pathLength="1" d="M296 36 L283 38"/>
+    <path pathLength="1" d="M367 38 L379 41"/>
   </svg>`);
 
 /* ---------- Features section ---------- */

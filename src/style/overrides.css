@@ -50,12 +50,14 @@ h1{margin-top:0;font-size:clamp(40px,9.4vw,84px)}
 .feat h2{grid-area:head;font:700 clamp(30px,6vw,52px)/1.1 var(--hf);letter-spacing:-.025em;text-wrap:balance}
 .cluster{grid-area:cards;position:relative;width:min(100%,460px);aspect-ratio:1/1.12;justify-self:center}
 .pola{position:absolute;width:48%;padding:8px 8px 10px;border:0;border-radius:6px;background:#fff;color:var(--ink);font:700 14px var(--bf);box-shadow:0 14px 28px -16px hsl(212 87% 17% / .55);cursor:pointer;rotate:var(--r);transition:rotate .4s,scale .4s cubic-bezier(.3,1.4,.5,1),translate .4s}
-.pola:nth-child(1){left:1%;top:2%;--r:-7deg}
-.pola:nth-child(2){right:2%;top:0;--r:5deg}
+.pola:nth-child(1){left:7%;top:6%;--r:-7deg}
+.pola:nth-child(2){right:7%;top:4%;--r:5deg}
 .pola:nth-child(3){left:26%;top:25%;--r:-2deg}
-.pola:nth-child(4){left:0;bottom:1%;--r:5deg}
-.pola:nth-child(5){right:0;bottom:3%;--r:-5deg}
-.pola.on{rotate:0deg;scale:1.1;translate:0 -6px}
+.pola:nth-child(4){left:6%;bottom:5%;--r:5deg}
+.pola:nth-child(5){right:6%;bottom:7%;--r:-5deg}
+.pola.on{rotate:0deg;scale:1.1;translate:0 -6px;box-shadow:0 0 0 3px var(--am),0 20px 34px -16px hsl(212 87% 17% / .6)}
+/* active card: a strip of tape */
+.pola.on::before{content:"";position:absolute;left:50%;top:-10px;width:44%;height:18px;translate:-50% 0;rotate:-3deg;background:var(--am);opacity:.88}
 .pola .pic{display:block;aspect-ratio:1/1;border-radius:3px;background:hsl(212 50% 90%) center/cover;margin-bottom:8px}
 .pola:nth-child(even) .pic{background-color:hsl(42 100% 84%)}
 .ctrl{grid-area:ctrl;display:flex;align-items:center;justify-content:center;gap:14px}
@@ -76,7 +78,6 @@ h1{margin-top:0;font-size:clamp(40px,9.4vw,84px)}
   .info p{margin:0}
 }
 @media(prefers-reduced-motion:reduce){.doodle path,.info.in{animation:none}.pola,.dots button::after{transition:none}}
-
 
 
 
