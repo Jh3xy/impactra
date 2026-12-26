@@ -1,0 +1,16 @@
+/* mission: shorter, softer fade */
+.mission{position:relative;padding:146px 24px 128px;background:linear-gradient(var(--bg),hsl(42 34% 90%) 18px,hsl(212 18% 80%) 40px,hsl(212 22% 63%) 64px,hsl(212 36% 45%) 88px,hsl(212 62% 29%) 112px,var(--ink) 136px)}
+.mission h2{font-weight:800;font-size:clamp(2.5rem,1.6rem + 3.8vw,4.75rem)}
+.mission .big{font-weight:400;font-size:clamp(1rem,.9rem + .5vw,1.3rem);line-height:1.7}
+/* target: a faint decoration in the corner, clear of the text */
+.mission .tgt{position:absolute;right:14px;bottom:18px;width:104px;rotate:12deg;opacity:.22;pointer-events:none}
+@media(min-width:900px){.mission{padding-bottom:88px}.mission .tgt{right:8%;bottom:auto;top:42%;width:150px}}
+
+/* programs: button for the selected card */
+.fcta{display:inline-block;margin-top:18px;padding:12px 24px;border-radius:99px;background:var(--ink);color:var(--cr);font:700 15px var(--bf);text-decoration:none}
+.fcta[hidden]{display:none}
+.fcta:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.info{min-height:200px}
+
+/* headline pill, a little larger when it holds the photo */
+.chip:has(img){height:.8em;width:1.75em}

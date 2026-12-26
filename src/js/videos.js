@@ -7,12 +7,12 @@ const CLOUD = 'https://res.cloudinary.com/uszw1lqe/video/upload/';
 const videos = [
   ['VID-20261226-WA0026', 'Community outreach', 'On the ground'],
   ['VID-20261226-WA0032', 'Adaeze O.', 'Enugu'],
-  ['VID-20261226-WA0031', 'Tunde B.', 'Ibadan'],
+  ['VID-20261226-WA0031', 'Ademide B.', 'Ibadan'],
   ['VID-20261226-WA0040', 'Blessing E.', 'Calabar'],
-  ['VID-20261226-WA0023_1', 'Musa A.', 'Kano'],
-  ['VID-20261226-WA0017', 'Chidi N.', 'Owerri'],
-  ['VID-20261226-WA0020', 'Funke A.', 'Lagos'],
-  ['VID-20261226-WA0038', 'Ibinabo D.', 'Port Harcourt']
+  ['VID-20261226-WA0023_1', 'Abasilove', 'Kano'],
+  ['VID-20261226-WA0017', 'Coach Jennifer', 'Owerri'],
+  ['VID-20261226-WA0020', 'Aishat Opeyemi', 'Lagos'],
+  ['VID-20261226-WA0038', 'Angela', 'Port Harcourt']
 ];
 
 document.querySelector('.feat').insertAdjacentHTML('afterend', `

@@ -1,4 +1,5 @@
 import '../style/overrides.css';
+import '../style/tweaks.css';
 
 document.querySelector('.strip')?.remove();
 
@@ -75,12 +76,14 @@ photo.insertAdjacentHTML('afterend', `
   </svg>`);
 
 /* ---------- Features section ---------- */
-// Fill these in. img: a path like '/src/assets/rent.jpg' (leave '' for the placeholder)
+// Fill these in. cta/link: button under the description (cta: '' hides it). img: a path like '/src/assets/rent.jpg' (leave '' for the placeholder)
 const features = [1, 2, 3, 4, 5].map(n => ({
   img: '',
   caption: `Card ${n}`,
   title: `Feature title ${n}`,
-  text: `Placeholder text for feature ${n}. Replace this with two or three short sentences.`
+  text: `Placeholder text for feature ${n}. Replace this with two or three short sentences.`,
+  cta: `Explore card ${n}`,
+  link: '#'
 }));
 
 document.querySelector('.hero').insertAdjacentHTML('afterend', `
@@ -97,7 +100,7 @@ document.querySelector('.hero').insertAdjacentHTML('afterend', `
     <div class="dots">${features.map((f, i) => `<button data-i="${i}" aria-label="Show ${f.title}"></button>`).join('')}</div>
     <button class="arrow" data-step="1" aria-label="Next"><span class="ms">arrow_forward</span></button>
   </div>
-  <div class="info" aria-live="polite"><h3></h3><p></p></div>
+  <div class="info" aria-live="polite"><h3></h3><p></p><a class="fcta"></a></div>
 </section>`);
 
 /* ---------- Our Mission: sits between the hero and the features ---------- */
@@ -130,6 +133,10 @@ function show(i) {
   dots.forEach((d, k) => d.setAttribute('aria-current', k === current));
   info.querySelector('h3').textContent = features[current].title;
   info.querySelector('p').textContent = features[current].text;
+  const cta = info.querySelector('.fcta');
+  cta.textContent = features[current].cta;
+  cta.href = features[current].link;
+  cta.hidden = !features[current].cta;
   info.classList.remove('in'); void info.offsetWidth; info.classList.add('in');
 }
 feat.addEventListener('click', e => {
@@ -166,3 +173,9 @@ const seen = new IntersectionObserver(entries => entries.forEach(e => {
   seen.unobserve(e.target);
 }), { threshold: .2 });
 document.querySelectorAll('.mission h2, .mission .big, .tgt, .feat h2, .cluster, .ctrl, .info h3, .info p').forEach(el => seen.observe(el));
+
+/* ---------- Headline pill: photo if public/faces.webp exists, otherwise the logo stays ---------- */
+const faces = new Image();
+faces.alt = '';
+faces.onload = () => document.querySelector('h1 .chip')?.replaceChildren(faces);
+faces.src = '/faces.webp';
